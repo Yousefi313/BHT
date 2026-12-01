@@ -1,0 +1,4 @@
+You can run a python file from terminal using Python Interpreter:
+
+type python3
+you can run the .py file using: exec(open('some_file.py').read())
