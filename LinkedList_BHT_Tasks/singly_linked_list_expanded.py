@@ -67,7 +67,37 @@ class SinglyLinkedList:
         while current is not None:
             list_length += 1
             current = current.next
-        return f"The list has {list_length} elements"
+        return list_length
+
+    def delete_by_position(self, pos):
+        """
+        Delete the node at position pos (starting at 0).
+        Return True on success, False if the position doesn't exist.
+        """
+        # 1. invalid position (also covers the empty list) -> stop immediately
+        if pos < 0 or pos >= self.length_list():
+            return False
+
+        # 2. special case: delete the head
+        if pos == 0:
+            old_head = self.head
+            self.head = old_head.next
+            old_head.next = None
+            return True
+
+        # 3. walk forward until current is AT position pos
+        previous = None
+        current = self.head
+        current_pos = 0
+        while current_pos < pos:
+            previous = current
+            current = current.next
+            current_pos += 1
+
+        # 4. unlink current
+        previous.next = current.next
+        current.next = None
+        return True
 
 
 
@@ -113,7 +143,7 @@ class SinglyLinkedList:
 if __name__ == '__main__':
     # tests from the lecture
     list3 = SinglyLinkedList()
-    for value in (20, 50, 70):
+    for value in (20, 50, 70, 80, 90):
         list3.add_to_tail(Node(value))
     print(list3)
     print(list3.length_list())
@@ -132,3 +162,7 @@ if __name__ == '__main__':
     # print(list4.insert_at_position(Node(30), 1), list4)   # True 10 --> 30 --> 50   (middle)
     # print(list4.insert_at_position(Node(70), 3), list4)   # True 10 --> 30 --> 50 --> 70  (end)
     # print(list4.insert_at_position(Node(300), 5), list4)  # False (invalid)
+
+list3.delete_by_position(3)
+print(list3)
+
