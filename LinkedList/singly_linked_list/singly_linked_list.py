@@ -28,16 +28,16 @@ class SinglyLinkedList:
         else:
             current = self.head
             while current.next is not None:  # stop ON the last node
-                current = current.next
-            current.next = node
+                current = current.next  # It stops at the last Node, where its next is assigned to None
+            current.next = node  # There node will be added to the last
 
     def delete_by_data(self, data):
         """
         Return True if the data is found and deleted.
-        Otherwise return False.
+        Otherwise, return False.
         Works at the start, in the middle and at the end of the list.
         """
-        current = self.head
+        current = self.head  # current holds the reference
         previous = None
         found = False
 
