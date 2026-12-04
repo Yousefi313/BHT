@@ -102,13 +102,6 @@ class SinglyLinkedList:
 
 
     def insert_at_position(self, node, pos):
-        """
-        Return True if the given node is inserted at the given position.
-        Otherwise return False.
-        Position numbers start at zero.
-        Works for any valid position 0 .. length (start, middle, end),
-        including on an empty list.
-        """
         if pos < 0:  # invalid position
             return False
 
