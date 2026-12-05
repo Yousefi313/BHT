@@ -1,0 +1,29 @@
+C:\Users\hassa\Desktop\BHT\.venv\Scripts\python.exe C:\Users\hassa\Desktop\BHT\Algorithm\binary_search_rec.py
+list: [2, 5, 8, 13, 15, 20, 26, 31, 49]
+
+===== Target found =====
+2  -> 0
+15 -> 4
+31 -> 7
+5  -> 1
+49 -> 8
+
+===== Every element is found at its own index =====
+True
+
+===== Target not found =====
+1   -> -1
+100 -> -1
+14  -> -1
+
+===== Corner cases =====
+empty list    -> -1
+one element   -> 0
+one, missing  -> -1
+two elements  -> 1
+even length   -> 0
+negatives     -> 1
+
+===== Searching only part of the list (low/high) =====
+-1
+7
