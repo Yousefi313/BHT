@@ -1,0 +1,42 @@
+C:\Users\hassa\Desktop\BHT\.venv\Scripts\python.exe C:\Users\hassa\Desktop\BHT\LinkedList_BHT_Tasks\doubly_linked_list_expanded.py
+===== Task 1: length_list =====
+empty list | length: 0
+10 | length: 1
+10 <-> 20 <-> 30 <-> 40 <-> 50 | length: 5
+
+===== Task 2: print_backwards =====
+50 <-> 40 <-> 30 <-> 20 <-> 10
+empty list
+99
+
+===== Task 3: insert_at_position =====
+False empty list
+False empty list
+True 50
+True 10 <-> 50
+True 10 <-> 30 <-> 50
+True 10 <-> 30 <-> 50 <-> 70
+False 10 <-> 30 <-> 50 <-> 70
+backwards: 70 <-> 50 <-> 30 <-> 10
+prev links ok: True
+
+===== Optional 1: delete_by_position =====
+False 10 <-> 30 <-> 50 <-> 70
+False 10 <-> 30 <-> 50 <-> 70
+True 10 <-> 50 <-> 70
+True 50 <-> 70
+True 50
+True empty list
+False empty list
+prev links ok: True
+
+===== Optional 2: delete_by_data with max_deletions =====
+5 <-> 1 <-> 5 <-> 2 <-> 5 <-> 3 <-> 5
+2 1 <-> 2 <-> 5 <-> 3 <-> 5
+0 1 <-> 2 <-> 5 <-> 3 <-> 5
+0 1 <-> 2 <-> 5 <-> 3 <-> 5
+2 1 <-> 2 <-> 3
+backwards: 3 <-> 2 <-> 1
+prev links ok: True
+3 empty list
+0 empty list

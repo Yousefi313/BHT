@@ -1,0 +1,46 @@
+C:\Users\hassa\Desktop\BHT\.venv\Scripts\python.exe C:\Users\hassa\Desktop\BHT\LinkedList_BHT_Tasks\singly_linked_list_expanded.py
+===== Task 1: length_list =====
+empty list | length: 0
+10 | length: 1
+10 --> 20 --> 30 --> 40 --> 50 | length: 5
+
+===== Task 2: delete_by_position =====
+False empty list
+10 --> 20 --> 30 --> 40 --> 50
+False 10 --> 20 --> 30 --> 40 --> 50
+False 10 --> 20 --> 30 --> 40 --> 50
+False 10 --> 20 --> 30 --> 40 --> 50
+True 10 --> 20 --> 40 --> 50
+True 20 --> 40 --> 50
+True 20 --> 40
+True 20
+True empty list
+length: 0
+
+===== Lecture methods: insert_at_position / delete_by_data =====
+False empty list
+True 50
+True 10 --> 50
+True 10 --> 30 --> 50
+True 10 --> 30 --> 50 --> 70
+False 10 --> 30 --> 50 --> 70
+True 10 --> 50 --> 70
+True 50 --> 70
+True 50
+False 50
+
+===== Optional 1: reverse =====
+empty list
+1
+1 --> 2 --> 3 --> 4 --> 5
+5 --> 4 --> 3 --> 2 --> 1
+1 --> 2 --> 3 --> 4 --> 5
+
+===== Optional 2: delete_by_data_multiple =====
+5 --> 1 --> 5 --> 2 --> 5 --> 3 --> 5
+2 1 --> 2 --> 5 --> 3 --> 5
+0 1 --> 2 --> 5 --> 3 --> 5
+0 1 --> 2 --> 5 --> 3 --> 5
+2 1 --> 2 --> 3
+3 empty list
+0 empty list

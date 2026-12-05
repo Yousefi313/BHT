@@ -175,12 +175,71 @@ class SinglyLinkedList:
 
 
 if __name__ == '__main__':
-    # tests from the lecture
-    list3 = SinglyLinkedList()
-    for value in (20, 50, 70, 80, 90):
-        list3.add_to_tail(Node(value))
-    print(list3)
-    print(list3.length_list())
+    print('===== Task 1: length_list =====')
+    list1 = SinglyLinkedList()
+    print(list1, '| length:', list1.length_list())          # empty list | 0
+    list1.add_to_tail(Node(10))
+    print(list1, '| length:', list1.length_list())          # 10 | 1
+    for value in (20, 30, 40, 50):
+        list1.add_to_tail(Node(value))
+    print(list1, '| length:', list1.length_list())          # 10 --> ... --> 50 | 5
 
-    list3.reverse()
-    print(list3)
+    print('\n===== Task 2: delete_by_position =====')
+    list2 = SinglyLinkedList()
+    print(list2.delete_by_position(0), list2)                # False empty list
+    for value in (10, 20, 30, 40, 50):
+        list2.add_to_tail(Node(value))
+    print(list2)                                             # 10 --> 20 --> 30 --> 40 --> 50
+    print(list2.delete_by_position(10), list2)               # False (not available)
+    print(list2.delete_by_position(-1), list2)               # False (negative)
+    print(list2.delete_by_position(5), list2)                # False (pos == length)
+    print(list2.delete_by_position(2), list2)                # True 10 --> 20 --> 40 --> 50 (middle)
+    print(list2.delete_by_position(0), list2)                # True 20 --> 40 --> 50        (start)
+    print(list2.delete_by_position(2), list2)                # True 20 --> 40               (end)
+    print(list2.delete_by_position(1), list2)                # True 20
+    print(list2.delete_by_position(0), list2)                # True empty list (last node)
+    print('length:', list2.length_list())                    # 0
+
+    print('\n===== Lecture methods: insert_at_position / delete_by_data =====')
+    list3 = SinglyLinkedList()
+    print(list3.insert_at_position(Node(50), 2), list3)      # False empty list (invalid)
+    print(list3.insert_at_position(Node(50), 0), list3)      # True 50          (empty, start)
+    print(list3.insert_at_position(Node(10), 0), list3)      # True 10 --> 50   (start)
+    print(list3.insert_at_position(Node(30), 1), list3)      # True 10 --> 30 --> 50 (middle)
+    print(list3.insert_at_position(Node(70), 3), list3)      # True 10 --> 30 --> 50 --> 70 (end)
+    print(list3.insert_at_position(Node(300), 10), list3)    # False (not available)
+    print(list3.delete_by_data(30), list3)                   # True 10 --> 50 --> 70 (middle)
+    print(list3.delete_by_data(10), list3)                   # True 50 --> 70        (start)
+    print(list3.delete_by_data(70), list3)                   # True 50               (end)
+    print(list3.delete_by_data(40), list3)                   # False 50              (not found)
+
+    print('\n===== Optional 1: reverse =====')
+    list4 = SinglyLinkedList()
+    list4.reverse()
+    print(list4)                                             # empty list
+    list4.add_to_tail(Node(1))
+    list4.reverse()
+    print(list4)                                             # 1
+    for value in (2, 3, 4, 5):
+        list4.add_to_tail(Node(value))
+    print(list4)                                             # 1 --> 2 --> 3 --> 4 --> 5
+    list4.reverse()
+    print(list4)                                             # 5 --> 4 --> 3 --> 2 --> 1
+    list4.reverse()
+    print(list4)                                             # 1 --> 2 --> 3 --> 4 --> 5 (back again)
+
+    print('\n===== Optional 2: delete_by_data_multiple =====')
+    list5 = SinglyLinkedList()
+    for value in (5, 1, 5, 2, 5, 3, 5):
+        list5.add_to_tail(Node(value))
+    print(list5)                                             # 5 --> 1 --> 5 --> 2 --> 5 --> 3 --> 5
+    print(list5.delete_by_data_multiple(5, 2), list5)        # 2  1 --> 2 --> 5 --> 3 --> 5
+    print(list5.delete_by_data_multiple(42), list5)          # 0  (not found)
+    print(list5.delete_by_data_multiple(5, 0), list5)        # 0  (max 0 -> nothing deleted)
+    print(list5.delete_by_data_multiple(5), list5)           # 2  1 --> 2 --> 3 (delete all)
+
+    list6 = SinglyLinkedList()
+    for value in (7, 7, 7):
+        list6.add_to_tail(Node(value))
+    print(list6.delete_by_data_multiple(7), list6)           # 3 empty list (all nodes)
+    print(list6.delete_by_data_multiple(7), list6)           # 0 empty list
