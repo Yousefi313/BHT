@@ -48,6 +48,7 @@ class SinglyLinkedList:
             found = True
 
         # search for node in list (middle and end)
+        # Keep searching as long as we haven't found the item yet AND we haven't fallen off the end of the list.
         while not found and current is not None:
             if current.data == data:
                 previous.next = current.next
@@ -101,8 +102,10 @@ class SinglyLinkedList:
 
 
 
+    # Inserting node using position
     def insert_at_position(self, node, pos):
-        if pos < 0:  # invalid position
+        # invalid position
+        if pos < 0:
             return False
 
         # special case: insert at the start
@@ -132,6 +135,44 @@ class SinglyLinkedList:
 
         return success
 
+    # The reverse methods reverses the list
+    def reverse(self):
+        previous = None
+        current = self.head
+        while current is not None:
+            next_node = current.next  # 1. save the rest
+            current.next = previous  # 2. flip the arrow
+            previous = current  # 3. move previous forward
+            current = next_node  # 4. move current forward
+        self.head = previous
+
+    # Deleting nodes by data, with an optional max number of deletions
+    def delete_by_data_multiple(self, data, max_deletions=None):
+        """
+        Delete nodes containing data, at most max_deletions of them
+        (all of them if max_deletions is None).
+        Return the number of nodes deleted.
+        """
+        deleted = 0
+        previous = None
+        current = self.head
+
+        while current is not None and (max_deletions is None or deleted < max_deletions):
+            if current.data == data:
+                next_node = current.next
+                if previous is None:  # deleting the head
+                    self.head = next_node
+                else:  # deleting in the middle or at the end
+                    previous.next = next_node
+                current.next = None  # detach the deleted node
+                current = next_node  # move only current; previous stays
+                deleted += 1
+            else:
+                previous = current  # order important!!
+                current = current.next
+
+        return deleted
+
 
 if __name__ == '__main__':
     # tests from the lecture
@@ -140,22 +181,6 @@ if __name__ == '__main__':
         list3.add_to_tail(Node(value))
     print(list3)
     print(list3.length_list())
-    # 20 --> 50 --> 70
-    # print(list3.delete_by_data(50), list3)            # True 20 --> 70        (middle)
-    # print(list3.insert_at_position(Node(50), 1), list3)  # True 20 --> 50 --> 70
-    # print(list3.delete_by_data(20), list3)            # True 50 --> 70        (start)
-    # print(list3.delete_by_data(40), list3)            # False 50 --> 70       (not found)
-    # print(list3.delete_by_data(70), list3)            # True 50               (end)
-    # print(list3.delete_by_data(50), list3)            # True empty list
-    #
-    # list4 = SinglyLinkedList()
-    # print(list4.insert_at_position(Node(50), 2), list4)   # False empty list   (invalid)
-    # print(list4.insert_at_position(Node(50), 0), list4)   # True 50            (empty, start)
-    # print(list4.insert_at_position(Node(10), 0), list4)   # True 10 --> 50     (start)
-    # print(list4.insert_at_position(Node(30), 1), list4)   # True 10 --> 30 --> 50   (middle)
-    # print(list4.insert_at_position(Node(70), 3), list4)   # True 10 --> 30 --> 50 --> 70  (end)
-    # print(list4.insert_at_position(Node(300), 5), list4)  # False (invalid)
 
-list3.delete_by_position(3)
-print(list3)
-
+    list3.reverse()
+    print(list3)
