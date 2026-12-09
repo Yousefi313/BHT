@@ -1,0 +1,188 @@
+[1mdiff --git a/Algorithm/binary_search.py b/Algorithm/binary_search.py[m
+[1mdeleted file mode 100644[m
+[1mindex 411bae4..0000000[m
+[1m--- a/Algorithm/binary_search.py[m
+[1m+++ /dev/null[m
+[36m@@ -1,43 +0,0 @@[m
+[31m-#  In this code, we implement binary search using recursion[m
+[31m-[m
+[31m-# def binary_search(array, target):[m
+[31m-#     low, high = 0, len(array) - 1[m
+[31m-#[m
+[31m-#     while low <= high:[m
+[31m-#         middle = (low + high) // 2  # floor division[m
+[31m-#[m
+[31m-#         if target < array[middle]:[m
+[31m-#             high = middle - 1[m
+[31m-#         elif array[middle] < target:[m
+[31m-#             low = middle + 1[m
+[31m-#         else:[m
+[31m-#             return middle[m
+[31m-#[m
+[31m-#     return -1[m
+[31m-[m
+[31m-[m
+[31m-def binary_search(array, low, high, target):[m
+[31m-    """[m
+[31m-    The method returns the index position of target, it returns -1 if it didn't the target in the list.[m
+[31m-[m
+[31m-    :param array: a list of numbers[m
+[31m-    :param low: 0[m
+[31m-    :param high: len(lst)-1[m
+[31m-    :param target: 31[m
+[31m-    :return: the index position of target[m
+[31m-    """[m
+[31m-    if low <= high:[m
+[31m-        middle = (low + high) // 2  # floor division[m
+[31m-[m
+[31m-        if target < array[middle]:[m
+[31m-            return binary_search(array,low ,middle-1, target)[m
+[31m-        elif array[middle] < target:[m
+[31m-            return binary_search(array, middle+1, high, target)[m
+[31m-        else:[m
+[31m-            return middle[m
+[31m-    return -1[m
+[31m-[m
+[31m-[m
+[31m-sorted_numbers = [2, 5, 8, 13, 15, 20, 26, 31, 49][m
+[31m-answer = binary_search(sorted_numbers, 0, len(sorted_numbers)-1, 2)[m
+[31m-print(answer)[m
+\ No newline at end of file[m
+[1mdiff --git a/Algorithm/linear_search.py b/Algorithm/linear_search.py[m
+[1mdeleted file mode 100644[m
+[1mindex 5cd1893..0000000[m
+[1m--- a/Algorithm/linear_search.py[m
+[1m+++ /dev/null[m
+[36m@@ -1,26 +0,0 @@[m
+[31m-#  In this code, we implement linear search using recursion[m
+[31m-[m
+[31m-# linear_search without recursion[m
+[31m-# def linear_search(array, target):[m
+[31m-#     for i, element in enumerate(array):[m
+[31m-#         if element == target:[m
+[31m-#             return i[m
+[31m-#     return -1[m
+[31m-[m
+[31m-[m
+[31m-[m
+[31m-def linear_search_recursion(array, target, i=0):[m
+[31m-[m
+[31m-    if i == len(array):[m
+[31m-        return -1[m
+[31m-    elif array[i] == target:[m
+[31m-        return i[m
+[31m-    else:[m
+[31m-        return linear_search_recursion(array, target, i+1)[m
+[31m-[m
+[31m-[m
+[31m-sorted_numbers = [2, 5, 8, 13, 15, 20, 26, 31, 49][m
+[31m-print(linear_search_recursion(sorted_numbers, 31))[m
+[31m-[m
+[31m-# elif target not in array: # Python searches it for you. It's not using the algorithm[m
+[31m-#     return "not found"[m
+[1mdiff --git a/LinkedList_BHT_Tasks/__pycache__/singly_linked_list_expanded.cpython-312.pyc b/LinkedList_BHT_Tasks/__pycache__/singly_linked_list_expanded.cpython-312.pyc[m
+[1mdeleted file mode 100644[m
+[1mindex e481e00..0000000[m
+Binary files a/LinkedList_BHT_Tasks/__pycache__/singly_linked_list_expanded.cpython-312.pyc and /dev/null differ
+[1mdiff --git a/LinkedList_BHT_Tasks/singly_linked_list_expanded.py b/LinkedList_BHT_Tasks/singly_linked_list_expanded.py[m
+[1mindex df7d669..2470d44 100644[m
+[1m--- a/LinkedList_BHT_Tasks/singly_linked_list_expanded.py[m
+[1m+++ b/LinkedList_BHT_Tasks/singly_linked_list_expanded.py[m
+[36m@@ -48,7 +48,6 @@[m [mclass SinglyLinkedList:[m
+             found = True[m
+ [m
+         # search for node in list (middle and end)[m
+[31m-        # Keep searching as long as we haven't found the item yet AND we haven't fallen off the end of the list.[m
+         while not found and current is not None:[m
+             if current.data == data:[m
+                 previous.next = current.next[m
+[36m@@ -102,10 +101,15 @@[m [mclass SinglyLinkedList:[m
+ [m
+ [m
+ [m
+[31m-    # Inserting node using position[m
+     def insert_at_position(self, node, pos):[m
+[31m-        # invalid position[m
+[31m-        if pos < 0:[m
+[32m+[m[32m        """[m
+[32m+[m[32m        Return True if the given node is inserted at the given position.[m
+[32m+[m[32m        Otherwise return False.[m
+[32m+[m[32m        Position numbers start at zero.[m
+[32m+[m[32m        Works for any valid position 0 .. length (start, middle, end),[m
+[32m+[m[32m        including on an empty list.[m
+[32m+[m[32m        """[m
+[32m+[m[32m        if pos < 0:  # invalid position[m
+             return False[m
+ [m
+         # special case: insert at the start[m
+[36m@@ -135,44 +139,6 @@[m [mclass SinglyLinkedList:[m
+ [m
+         return success[m
+ [m
+[31m-    # The reverse methods reverses the list[m
+[31m-    def reverse(self):[m
+[31m-        previous = None[m
+[31m-        current = self.head[m
+[31m-        while current is not None:[m
+[31m-            next_node = current.next  # 1. save the rest[m
+[31m-            current.next = previous  # 2. flip the arrow[m
+[31m-            previous = current  # 3. move previous forward[m
+[31m-            current = next_node  # 4. move current forward[m
+[31m-        self.head = previous[m
+[31m-[m
+[31m-    # Deleting nodes by data, with an optional max number of deletions[m
+[31m-    def delete_by_data_multiple(self, data, max_deletions=None):[m
+[31m-        """[m
+[31m-        Delete nodes containing data, at most max_deletions of them[m
+[31m-        (all of them if max_deletions is None).[m
+[31m-        Return the number of nodes deleted.[m
+[31m-        """[m
+[31m-        deleted = 0[m
+[31m-        previous = None[m
+[31m-        current = self.head[m
+[31m-[m
+[31m-        while current is not None and (max_deletions is None or deleted < max_deletions):[m
+[31m-            if current.data == data:[m
+[31m-                next_node = current.next[m
+[31m-                if previous is None:  # deleting the head[m
+[31m-                    self.head = next_node[m
+[31m-                else:  # deleting in the middle or at the end[m
+[31m-                    previous.next = next_node[m
+[31m-                current.next = None  # detach the deleted node[m
+[31m-                current = next_node  # move only current; previous stays[m
+[31m-                deleted += 1[m
+[31m-            else:[m
+[31m-                previous = current  # order important!![m
+[31m-                current = current.next[m
+[31m-[m
+[31m-        return deleted[m
+[31m-[m
+ [m
+ if __name__ == '__main__':[m
+     # tests from the lecture[m
+[36m@@ -181,6 +147,22 @@[m [mif __name__ == '__main__':[m
+         list3.add_to_tail(Node(value))[m
+     print(list3)[m
+     print(list3.length_list())[m
+[32m+[m[32m    # 20 --> 50 --> 70[m
+[32m+[m[32m    # print(list3.delete_by_data(50), list3)            # True 20 --> 70        (middle)[m
+[32m+[m[32m    # print(list3.insert_at_position(Node(50), 1), list3)  # True 20 --> 50 --> 70[m
+[32m+[m[32m    # print(list3.delete_by_data(20), list3)            # True 50 --> 70        (start)[m
+[32m+[m[32m    # print(list3.delete_by_data(40), list3)            # False 50 --> 70       (not found)[m
+[32m+[m[32m    # print(list3.delete_by_data(70), list3)            # True 50               (end)[m
+[32m+[m[32m    # print(list3.delete_by_data(50), list3)            # True empty list[m
+[32m+[m[32m    #[m
+[32m+[m[32m    # list4 = SinglyLinkedList()[m
+[32m+[m[32m    # print(list4.insert_at_position(Node(50), 2), list4)   # False empty list   (invalid)[m
+[32m+[m[32m    # print(list4.insert_at_position(Node(50), 0), list4)   # True 50            (empty, start)[m
+[32m+[m[32m    # print(list4.insert_at_position(Node(10), 0), list4)   # True 10 --> 50     (start)[m
+[32m+[m[32m    # print(list4.insert_at_position(Node(30), 1), list4)   # True 10 --> 30 --> 50   (middle)[m
+[32m+[m[32m    # print(list4.insert_at_position(Node(70), 3), list4)   # True 10 --> 30 --> 50 --> 70  (end)[m
+[32m+[m[32m    # print(list4.insert_at_position(Node(300), 5), list4)  # False (invalid)[m
+[32m+[m
+[32m+[m[32mlist3.delete_by_position(3)[m
+[32m+[m[32mprint(list3)[m
+ [m
+[31m-    list3.reverse()[m
+[31m-    print(list3)[m
+\ No newline at end of file[m
